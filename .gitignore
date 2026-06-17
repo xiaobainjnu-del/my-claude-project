@@ -1,4 +1,5 @@
 .claude/
+.mcp.json
 
 # Node / npm
 node_modules/
