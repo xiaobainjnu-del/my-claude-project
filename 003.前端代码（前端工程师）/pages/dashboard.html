@@ -1,0 +1,363 @@
+<!DOCTYPE html><html class="light" lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>EasyLedger - 首页看板</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #F8FAFF;
+        }
+        .bento-card {
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+        .bento-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary": "#30628a",
+                      "surface-container-low": "#f1f4f9",
+                      "tertiary": "#40627b",
+                      "on-tertiary-fixed": "#001e2f",
+                      "on-error": "#ffffff",
+                      "surface-container-highest": "#e0e2e7",
+                      "secondary-fixed": "#ffd8e6",
+                      "outline": "#72787f",
+                      "inverse-surface": "#2d3135",
+                      "tertiary-container": "#aed1ef",
+                      "inverse-on-surface": "#eff1f6",
+                      "text-primary": "#4A4E69",
+                      "on-primary-fixed": "#001d32",
+                      "surface-container": "#eceef3",
+                      "surface-tint": "#30628a",
+                      "secondary": "#7c5264",
+                      "error": "#ba1a1a",
+                      "status-income": "#81C784",
+                      "secondary-fixed-dim": "#edb8cc",
+                      "primary-container": "#a2d2ff",
+                      "surface-dim": "#d8dadf",
+                      "primary-fixed-dim": "#9bcbf8",
+                      "surface-bright": "#F8FAFF",
+                      "on-tertiary-container": "#385a73",
+                      "status-expense": "#EF5350",
+                      "primary-fixed": "#cde5ff",
+                      "on-tertiary": "#ffffff",
+                      "on-primary-fixed-variant": "#104a70",
+                      "inverse-primary": "#9bcbf8",
+                      "surface-container-high": "#e6e8ed",
+                      "on-secondary-container": "#7b5163",
+                      "on-background": "#181c20",
+                      "text-secondary": "#8E9AAF",
+                      "on-primary": "#ffffff",
+                      "on-secondary-fixed": "#301020",
+                      "tertiary-fixed-dim": "#a8cbe8",
+                      "on-secondary-fixed-variant": "#623b4c",
+                      "divider": "#E2E8F0",
+                      "on-error-container": "#93000a",
+                      "on-tertiary-fixed-variant": "#274a63",
+                      "tertiary-fixed": "#cae6ff",
+                      "outline-variant": "#c1c7cf",
+                      "background": "#F8FAFF",
+                      "error-container": "#ffdad6",
+                      "surface": "#F8FAFF",
+                      "on-surface-variant": "#41474e",
+                      "on-primary-container": "#275b82",
+                      "surface-variant": "#e0e2e7",
+                      "status-warning": "#FFB74D",
+                      "card-surface": "#E3F2FD",
+                      "surface-container-lowest": "#ffffff",
+                      "on-surface": "#181c20",
+                      "secondary-container": "#ffc8dd",
+                      "on-secondary": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "list-item-height": "64px",
+                      "margin-mobile": "1.25rem",
+                      "margin-desktop": "2.5rem",
+                      "gutter": "1rem",
+                      "card-padding": "1.5rem",
+                      "touch-target-min": "48px"
+              },
+              "fontFamily": {
+                      "page-title": ["Plus Jakarta Sans"],
+                      "hero-amount-mobile": ["Plus Jakarta Sans"],
+                      "button-text": ["Plus Jakarta Sans"],
+                      "hero-amount": ["Plus Jakarta Sans"],
+                      "body-standard": ["Plus Jakarta Sans"],
+                      "chart-data": ["Plus Jakarta Sans"],
+                      "helper-caption": ["Plus Jakarta Sans"],
+                      "list-primary": ["Plus Jakarta Sans"]
+              },
+              "fontSize": {
+                      "page-title": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "hero-amount-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                      "button-text": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                      "hero-amount": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-standard": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "chart-data": ["20px", {"lineHeight": "24px", "fontWeight": "600"}],
+                      "helper-caption": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "list-primary": ["18px", {"lineHeight": "28px", "fontWeight": "500"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background min-h-screen text-on-surface">
+<!-- TopAppBar -->
+<header class="fixed top-0 z-40 w-full bg-background/80 backdrop-blur-md flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 md:ml-64 md:w-[calc(100%-16rem)]">
+<div class="flex items-center gap-4">
+<span class="md:hidden material-symbols-outlined text-primary cursor-pointer p-2 hover:bg-surface-container rounded-full">menu</span>
+<h1 class="font-page-title text-page-title font-bold text-primary">EasyLedger</h1>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex items-center gap-2 text-text-secondary bg-surface-container px-4 py-2 rounded-full">
+<span class="material-symbols-outlined !text-xl">calendar_today</span>
+<span class="font-body-standard text-sm font-medium">2023年10月24日</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary cursor-pointer hover:bg-surface-container transition-colors p-2 rounded-full">notifications</span>
+<div class="w-10 h-10 rounded-full bg-primary-container overflow-hidden border-2 border-white shadow-sm cursor-pointer">
+<img alt="用户头像" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPTeXpJyg9I-3STs6JqYnM6NKatXbJwwZWTCaTG1JwWfFm_Q7-H_TgFL28-W2S_jVtHHx7Ho69U_RDqjfFdq7wRKYvc52oQcerCxd3KGQSMoR6N9__Y2HJ3OOrQkt33FSoDm3CUBvwccke9M9IeIwbUNjjt6sT2TdAUTr2ki41hEkGrMy9syuUnq-MHL7W02vb2hQt1VEzAjLd9ljOZ6o0LIbpnwJBK24t8NbecJFDrbUMDQR4C1ooPgSBijqoDGP4zFIcYBdJaZs">
+</div>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col h-screen w-64 fixed left-0 top-0 bg-surface-container-low shadow-sm py-8 z-50 border-r border-divider">
+<div class="px-6 mb-12">
+<div class="flex items-center gap-3">
+<div class="p-2.5 bg-primary-container rounded-xl shadow-lg shadow-primary-container/20">
+<span class="material-symbols-outlined text-primary">account_balance_wallet</span>
+</div>
+<div>
+<h2 class="font-page-title text-xl font-bold text-primary">个人账本</h2>
+<p class="font-helper-caption text-xs text-text-secondary">家庭财务管理</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-2">
+<a class="flex items-center gap-4 px-4 py-3.5 text-primary font-bold border-r-4 border-primary bg-primary-container/30 font-list-primary text-list-primary rounded-l-xl transition-all cursor-pointer" href="#" onclick="window.location.href='./dashboard.html'">
+<span class="material-symbols-outlined !text-2xl">dashboard</span>
+<span class="">首页</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3.5 text-text-secondary font-list-primary text-list-primary hover:bg-surface-container-high hover:text-primary transition-all cursor-pointer rounded-xl" href="#" onclick="window.location.href='./transactions.html'">
+<span class="material-symbols-outlined !text-2xl">receipt_long</span>
+<span class="">交易</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3.5 text-text-secondary font-list-primary text-list-primary hover:bg-surface-container-high hover:text-primary transition-all cursor-pointer rounded-xl" href="#" onclick="window.location.href='./statistics.html'">
+<span class="material-symbols-outlined !text-2xl">analytics</span>
+<span class="">统计</span>
+</a>
+
+<a class="flex items-center gap-4 px-4 py-3.5 text-text-secondary font-list-primary text-list-primary hover:bg-surface-container-high hover:text-primary transition-all cursor-pointer rounded-xl" href="#" onclick="window.location.href='./settings.html'">
+<span class="material-symbols-outlined !text-2xl">settings</span>
+<span class="">设置</span>
+</a>
+</nav>
+<div class="px-6 mt-auto">
+<button class="w-full py-4 bg-primary-container text-primary rounded-2xl font-button-text text-button-text flex items-center justify-center gap-2 shadow-xl shadow-primary-container/20 hover:scale-[1.02] active:scale-95 transition-all border border-primary/10" onclick="window.location.href='./add-record.html'">
+<span class="material-symbols-outlined">add</span>
+<span class="">快速记账</span>
+</button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="md:ml-64 pt-24 pb-28 px-margin-mobile md:px-margin-desktop min-h-screen">
+<!-- Hero Section -->
+<div class="max-w-5xl mx-auto space-y-8">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Balance Card -->
+<div class="bento-card md:col-span-2 lg:col-span-4 p-8 bg-primary-container rounded-3xl shadow-sm border border-primary/10 relative overflow-hidden">
+<div class="relative z-10">
+<p class="font-helper-caption text-sm text-primary font-medium uppercase tracking-wider mb-2">当前余额</p>
+<h2 class="font-hero-amount text-hero-amount text-on-primary-container md:text-5xl lg:text-6xl">¥14,250.80</h2>
+<div class="mt-4 flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-sm font-bold">trending_up</span>
+<span class="font-helper-caption text-sm font-bold">比上周 +2.4%</span>
+</div>
+</div>
+<div class="absolute -right-12 -bottom-12 w-64 h-64 bg-white/20 rounded-full blur-3xl"></div>
+<div class="absolute right-12 top-1/2 -translate-y-1/2 opacity-20 text-primary">
+<span class="material-symbols-outlined !text-[120px]">account_balance</span>
+</div>
+</div>
+<!-- Income Card -->
+<div class="bento-card p-6 bg-surface-container-lowest rounded-3xl shadow-sm border border-divider">
+<div class="flex items-center gap-4 mb-4">
+<div class="p-3 bg-status-income/10 rounded-2xl text-status-income">
+<span class="material-symbols-outlined">south_west</span>
+</div>
+<span class="font-helper-caption text-sm text-text-secondary font-medium">本月收入</span>
+</div>
+<p class="font-chart-data text-2xl text-text-primary">¥5,400.00</p>
+</div>
+<!-- Expense Card -->
+<div class="bento-card p-6 bg-surface-container-lowest rounded-3xl shadow-sm border border-divider">
+<div class="flex items-center gap-4 mb-4">
+<div class="p-3 bg-status-expense/10 rounded-2xl text-status-expense">
+<span class="material-symbols-outlined">north_east</span>
+</div>
+<span class="font-helper-caption text-sm text-text-secondary font-medium">本月支出</span>
+</div>
+<p class="font-chart-data text-2xl text-text-primary">¥3,120.45</p>
+</div>
+<!-- Savings Card -->
+<div class="bento-card p-6 bg-surface-container-lowest rounded-3xl shadow-sm border border-divider">
+<div class="flex items-center gap-4 mb-4">
+<div class="p-3 bg-primary-container/20 rounded-2xl text-primary">
+<span class="material-symbols-outlined">savings</span>
+</div>
+<span class="font-helper-caption text-sm text-text-secondary font-medium">本月结余</span>
+</div>
+<p class="font-chart-data text-2xl text-text-primary">¥2,279.55</p>
+</div>
+<!-- Additional Stat - Budget -->
+<div class="bento-card p-6 bg-surface-container-lowest rounded-3xl shadow-sm border border-divider">
+<div class="flex items-center gap-4 mb-4">
+<div class="p-3 bg-secondary-container text-on-secondary-container rounded-2xl">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+</div>
+<span class="font-helper-caption text-sm text-text-secondary font-medium">预算剩余</span>
+</div>
+<p class="font-chart-data text-2xl text-text-primary">¥1,850.00</p>
+</div>
+</div>
+<!-- Recent Transactions -->
+<section class="space-y-6">
+<div class="flex justify-between items-center px-2">
+<h3 class="font-page-title text-2xl font-bold text-text-primary">最近记录</h3>
+<button class="text-primary font-button-text text-sm font-bold flex items-center gap-1 hover:underline group">
+                    查看全部
+                    <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+<div class="bg-surface-container-lowest rounded-[2rem] shadow-sm overflow-hidden border border-divider">
+<div class="divide-y divide-divider">
+<!-- Item 1 -->
+<div class="flex items-center justify-between p-5 px-8 hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex items-center gap-5">
+<div class="w-14 h-14 rounded-2xl bg-surface-container flex items-center justify-center text-text-primary group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined !text-2xl">shopping_bag</span>
+</div>
+<div>
+<p class="font-list-primary text-lg font-semibold text-text-primary">超市买菜</p>
+<p class="font-helper-caption text-sm text-text-secondary">10月24日 • 购物</p>
+</div>
+</div>
+<p class="font-list-primary text-xl font-bold text-status-expense">-¥142.50</p>
+</div>
+<!-- Item 2 -->
+<div class="flex items-center justify-between p-5 px-8 hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex items-center gap-5">
+<div class="w-14 h-14 rounded-2xl bg-surface-container flex items-center justify-center text-text-primary group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined !text-2xl">payments</span>
+</div>
+<div>
+<p class="font-list-primary text-lg font-semibold text-text-primary">月度工资</p>
+<p class="font-helper-caption text-sm text-text-secondary">10月23日 • 收入</p>
+</div>
+</div>
+<p class="font-list-primary text-xl font-bold text-status-income">+¥4,200.00</p>
+</div>
+<!-- Item 3 -->
+<div class="flex items-center justify-between p-5 px-8 hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex items-center gap-5">
+<div class="w-14 h-14 rounded-2xl bg-surface-container flex items-center justify-center text-text-primary group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined !text-2xl">restaurant</span>
+</div>
+<div>
+<p class="font-list-primary text-lg font-semibold text-text-primary">意大利餐厅</p>
+<p class="font-helper-caption text-sm text-text-secondary">10月22日 • 餐饮</p>
+</div>
+</div>
+<p class="font-list-primary text-xl font-bold text-status-expense">-¥84.20</p>
+</div>
+<!-- Item 4 -->
+<div class="flex items-center justify-between p-5 px-8 hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex items-center gap-5">
+<div class="w-14 h-14 rounded-2xl bg-surface-container flex items-center justify-center text-text-primary group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined !text-2xl">directions_car</span>
+</div>
+<div>
+<p class="font-list-primary text-lg font-semibold text-text-primary">壳牌加油站</p>
+<p class="font-helper-caption text-sm text-text-secondary">10月21日 • 交通</p>
+</div>
+</div>
+<p class="font-list-primary text-xl font-bold text-status-expense">-¥65.00</p>
+</div>
+<!-- Item 5 -->
+<div class="flex items-center justify-between p-5 px-8 hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex items-center gap-5">
+<div class="w-14 h-14 rounded-2xl bg-surface-container flex items-center justify-center text-text-primary group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined !text-2xl">subscriptions</span>
+</div>
+<div>
+<p class="font-list-primary text-lg font-semibold text-text-primary">视频会员订阅</p>
+<p class="font-helper-caption text-sm text-text-secondary">10月20日 • 娱乐</p>
+</div>
+</div>
+<p class="font-list-primary text-xl font-bold text-status-expense">-¥14.99</p>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Floating Action Button (FAB) -->
+<button class="fixed bottom-24 right-6 md:bottom-10 md:right-10 w-16 h-16 rounded-2xl bg-primary-container text-primary shadow-2xl shadow-primary-container/40 flex items-center justify-center hover:scale-110 active:scale-90 transition-all z-50 group border border-primary/10">
+<span class="material-symbols-outlined !text-3xl font-bold group-hover:rotate-90 transition-transform duration-300">add</span>
+<span class="absolute right-full mr-4 px-4 py-2 bg-primary-container text-primary rounded-xl text-sm font-bold opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none hidden md:block border border-primary/10">快速记账</span>
+</button>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-3 bg-surface-container-lowest border-t border-divider shadow-[0_-4px_20px_rgba(0,0,0,0.05)] z-50">
+<a class="flex flex-col items-center justify-center text-primary bg-primary-container/30 px-5 py-2 rounded-2xl transition-all" href="#">
+<span class="material-symbols-outlined !text-2xl">home</span>
+<span class="font-helper-caption text-xs font-bold mt-1">首页</span>
+</a>
+<a class="flex flex-col items-center justify-center text-text-secondary px-5 py-2 hover:bg-surface-container transition-all" href="#">
+<span class="material-symbols-outlined !text-2xl">receipt_long</span>
+<span class="font-helper-caption text-xs font-medium mt-1">账本</span>
+</a>
+<a class="flex flex-col items-center justify-center text-text-secondary px-5 py-2 hover:bg-surface-container transition-all" href="#">
+<span class="material-symbols-outlined !text-2xl">pie_chart</span>
+<span class="font-helper-caption text-xs font-medium mt-1">统计</span>
+</a>
+<a class="flex flex-col items-center justify-center text-text-secondary px-5 py-2 hover:bg-surface-container transition-all" href="#">
+<span class="material-symbols-outlined !text-2xl">settings</span>
+<span class="font-helper-caption text-xs font-medium mt-1">设置</span>
+</a>
+</nav>
+<script>
+    document.querySelectorAll('.bento-card').forEach(card => {
+        card.addEventListener('mouseenter', () => {
+            card.classList.add('border-primary-container');
+        });
+        card.addEventListener('mouseleave', () => {
+            card.classList.remove('border-primary-container');
+        });
+    });
+</script>
+
+
+
+
+</body></html>

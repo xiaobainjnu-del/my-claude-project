@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EasyLedger - 轻松记账</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- 登录/注册页面 -->
+    <div class="auth-page" id="authPage">
+        <div class="auth-container">
+            <div class="auth-brand">
+                <div class="auth-logo">
+                    <i class="fa-solid fa-leaf"></i>
+                </div>
+                <h1>EasyLedger</h1>
+                <p>轻松记账，收支看得清</p>
+            </div>
+
+            <!-- 登录表单 -->
+            <div class="auth-card" id="loginCard">
+                <div class="auth-tabs">
+                    <button class="auth-tab active" data-auth="login">登录</button>
+                    <button class="auth-tab" data-auth="register">注册</button>
+                </div>
+                <form class="auth-form" id="loginForm">
+                    <div class="auth-title">欢迎回来</div>
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-user"></i> 用户名</label>
+                        <input type="text" id="loginUsername" placeholder="请输入用户名" required autocomplete="username">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-lock"></i> 密码</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="loginPassword" placeholder="请输入密码" required autocomplete="current-password">
+                            <button type="button" class="password-toggle" onclick="Auth.togglePassword('loginPassword')">
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-group checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="rememberMe">
+                            <span class="checkmark"></span>
+                            记住登录（30天有效）
+                        </label>
+                    </div>
+                    <div class="auth-error" id="loginError"></div>
+                    <button type="submit" class="btn btn-primary btn-large btn-block">
+                        <i class="fa-solid fa-right-to-bracket"></i> 登录
+                    </button>
+                </form>
+            </div>
+
+            <!-- 注册表单 -->
+            <div class="auth-card" id="registerCard" style="display: none;">
+                <div class="auth-tabs">
+                    <button class="auth-tab" data-auth="login">登录</button>
+                    <button class="auth-tab active" data-auth="register">注册</button>
+                </div>
+                <form class="auth-form" id="registerForm">
+                    <div class="auth-title">创建新账户</div>
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-user"></i> 用户名</label>
+                        <input type="text" id="regUsername" placeholder="3-20位字符，支持中英文、数字、下划线" required minlength="3" maxlength="20" autocomplete="username">
+                        <div class="input-hint" id="usernameHint"></div>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-lock"></i> 密码</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="regPassword" placeholder="6-20位字符，建议包含字母和数字" required minlength="6" maxlength="20" autocomplete="new-password">
+                            <button type="button" class="password-toggle" onclick="Auth.togglePassword('regPassword')">
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-shield-halved"></i> 确认密码</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="regConfirmPassword" placeholder="再次输入密码" required minlength="6" maxlength="20" autocomplete="new-password">
+                            <button type="button" class="password-toggle" onclick="Auth.togglePassword('regConfirmPassword')">
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="auth-error" id="registerError"></div>
+                    <button type="submit" class="btn btn-primary btn-large btn-block">
+                        <i class="fa-solid fa-user-plus"></i> 注册
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-container" id="appContainer" style="display: none;">
+        <!-- 侧边导航 -->
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-leaf"></i>
+                </div>
+                <div class="brand-text">
+                    <h1>EasyLedger</h1>
+                    <p>轻松记账，收支看得清</p>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-view="dashboard">
+                    <i class="fa-solid fa-house"></i>
+                    <span>首页看板</span>
+                </a>
+                <a href="#" class="nav-item" data-view="transaction">
+                    <i class="fa-solid fa-circle-plus"></i>
+                    <span>记一笔</span>
+                </a>
+                <a href="#" class="nav-item" data-view="ledgers">
+                    <i class="fa-solid fa-book"></i>
+                    <span>账本管理</span>
+                </a>
+                <a href="#" class="nav-item" data-view="categories">
+                    <i class="fa-solid fa-tags"></i>
+                    <span>分类管理</span>
+                </a>
+                <a href="#" class="nav-item" data-view="budget">
+                    <i class="fa-solid fa-piggy-bank"></i>
+                    <span>预算管理</span>
+                </a>
+                <a href="#" class="nav-item" data-view="statistics">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>统计汇总</span>
+                </a>
+                <a href="#" class="nav-item" data-view="import">
+                    <i class="fa-solid fa-file-import"></i>
+                    <span>账单导入</span>
+                </a>
+                <a href="#" class="nav-item" data-view="settings">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>设置中心</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-info" id="sidebarUserInfo">
+                    <div class="user-avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div class="user-details">
+                        <div class="user-name" id="sidebarUsername">我的账本</div>
+                        <div class="user-status">已登录</div>
+                    </div>
+                </div>
+                <button class="logout-btn" id="logoutBtn" title="退出登录">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </button>
+            </div>
+        </aside>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- 顶部栏 -->
+            <header class="top-bar">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="current-date" id="currentDate"></div>
+                <div class="top-actions">
+                    <button class="btn-icon" id="fontSizeToggle" title="切换字体大小">
+                        <i class="fa-solid fa-font"></i>
+                    </button>
+                    <button class="btn-icon" id="themeToggle" title="切换主题">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- 视图容器 -->
+            <div class="views-container">
+                <!-- 首页看板 -->
+                <section class="view active" id="dashboard">
+                    <div class="dashboard-header">
+                        <h2 class="page-title">首页看板</h2>
+                        <div class="month-selector">
+                            <button class="btn-icon" id="prevMonth"><i class="fa-solid fa-chevron-left"></i></button>
+                            <span id="currentMonth"></span>
+                            <button class="btn-icon" id="nextMonth"><i class="fa-solid fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="summary-cards">
+                        <div class="summary-card income">
+                            <div class="card-icon"><i class="fa-solid fa-arrow-trend-up"></i></div>
+                            <div class="card-info">
+                                <span class="card-label">本月收入</span>
+                                <span class="card-amount" id="monthIncome">¥0.00</span>
+                            </div>
+                        </div>
+                        <div class="summary-card expense">
+                            <div class="card-icon"><i class="fa-solid fa-arrow-trend-down"></i></div>
+                            <div class="card-info">
+                                <span class="card-label">本月支出</span>
+                                <span class="card-amount" id="monthExpense">¥0.00</span>
+                            </div>
+                        </div>
+                        <div class="summary-card balance">
+                            <div class="card-icon"><i class="fa-solid fa-wallet"></i></div>
+                            <div class="card-info">
+                                <span class="card-label">本月结余</span>
+                                <span class="card-amount" id="monthBalance">¥0.00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <div class="card budget-overview">
+                            <div class="card-header">
+                                <h3><i class="fa-solid fa-bullseye"></i> 预算概览</h3>
+                            </div>
+                            <div class="budget-progress" id="budgetProgress">
+                                <div class="budget-info">
+                                    <span>本月总预算</span>
+                                    <span id="budgetAmount">¥0.00</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="budgetProgressFill"></div>
+                                </div>
+                                <div class="budget-info">
+                                    <span id="budgetUsedText">已用 0%</span>
+                                    <span id="budgetRemaining">剩余 ¥0.00</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card quick-stats">
+                            <div class="card-header">
+                                <h3><i class="fa-solid fa-chart-simple"></i> 今日收支</h3>
+                            </div>
+                            <div class="today-stats">
+                                <div class="today-item">
+                                    <span class="today-label">今日收入</span>
+                                    <span class="today-value income-text" id="todayIncome">¥0.00</span>
+                                </div>
+                                <div class="today-item">
+                                    <span class="today-label">今日支出</span>
+                                    <span class="today-value expense-text" id="todayExpense">¥0.00</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card recent-transactions">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-clock-rotate-left"></i> 最近 5 笔记录</h3>
+                            <a href="#" class="view-all" data-view="statistics">查看全部</a>
+                        </div>
+                        <div class="transaction-list" id="recentTransactions">
+                            <!-- 动态生成 -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 记一笔 -->
+                <section class="view" id="transaction">
+                    <h2 class="page-title">记一笔</h2>
+                    <div class="transaction-form-container">
+                        <div class="card">
+                            <div class="transaction-tabs">
+                                <button class="tab-btn active" data-type="expense">支出</button>
+                                <button class="tab-btn" data-type="income">收入</button>
+                                <button class="tab-btn" data-type="transfer">转账</button>
+                            </div>
+
+                            <form class="transaction-form" id="transactionForm">
+                                <div class="form-group amount-group">
+                                    <label>金额</label>
+                                    <div class="amount-input-wrapper">
+                                        <span class="currency-symbol">¥</span>
+                                        <input type="number" id="amount" step="0.01" placeholder="0.00" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>分类</label>
+                                        <div class="category-grid" id="categoryGrid">
+                                            <!-- 动态生成分类 -->
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-row three-col">
+                                    <div class="form-group">
+                                        <label>时间</label>
+                                        <input type="datetime-local" id="transactionTime" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>账户</label>
+                                        <select id="account">
+                                            <option value="cash">现金</option>
+                                            <option value="wechat">微信</option>
+                                            <option value="alipay">支付宝</option>
+                                            <option value="bank">银行卡</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>成员</label>
+                                        <select id="member">
+                                            <option value="self">本人</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>备注</label>
+                                    <input type="text" id="note" placeholder="可选，最多 50 字" maxlength="50">
+                                </div>
+
+                                <div class="form-actions">
+                                    <button type="submit" class="btn btn-primary btn-large">
+                                        <i class="fa-solid fa-check"></i> 保存记录
+                                    </button>
+                                    <button type="button" class="btn btn-secondary" id="saveTemplate">
+                                        <i class="fa-solid fa-bookmark"></i> 存为模板
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 账本管理 -->
+                <section class="view" id="ledgers">
+                    <h2 class="page-title">账本管理</h2>
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>我的账本</h3>
+                            <button class="btn btn-primary" id="addLedgerBtn">
+                                <i class="fa-solid fa-plus"></i> 新建账本
+                            </button>
+                        </div>
+                        <div class="ledger-list" id="ledgerList">
+                            <!-- 动态生成 -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 分类管理 -->
+                <section class="view" id="categories">
+                    <h2 class="page-title">分类管理</h2>
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>支出分类</h3>
+                            <button class="btn btn-primary" id="addCategoryBtn">
+                                <i class="fa-solid fa-plus"></i> 新增分类
+                            </button>
+                        </div>
+                        <div class="category-list" id="expenseCategoryList">
+                            <!-- 动态生成 -->
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>收入分类</h3>
+                            <button class="btn btn-primary" id="addIncomeCategoryBtn">
+                                <i class="fa-solid fa-plus"></i> 新增分类
+                            </button>
+                        </div>
+                        <div class="category-list" id="incomeCategoryList">
+                            <!-- 动态生成 -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 预算管理 -->
+                <section class="view" id="budget">
+                    <h2 class="page-title">预算管理</h2>
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>月度总预算</h3>
+                        </div>
+                        <div class="budget-setting">
+                            <div class="form-group">
+                                <label>本月总预算金额</label>
+                                <div class="amount-input-wrapper">
+                                    <span class="currency-symbol">¥</span>
+                                    <input type="number" id="totalBudget" step="0.01" placeholder="0.00">
+                                </div>
+                            </div>
+                            <button class="btn btn-primary" id="saveTotalBudget">保存总预算</button>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>分类预算</h3>
+                        </div>
+                        <div class="budget-category-list" id="budgetCategoryList">
+                            <!-- 动态生成 -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 统计汇总 -->
+                <section class="view" id="statistics">
+                    <h2 class="page-title">统计汇总</h2>
+                    <div class="stats-grid">
+                        <div class="card chart-card">
+                            <div class="card-header">
+                                <h3>收支趋势</h3>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="trendChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="card chart-card">
+                            <div class="card-header">
+                                <h3>支出分类占比</h3>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="categoryChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>月度收支报表</h3>
+                            <button class="btn btn-secondary" id="exportReport">
+                                <i class="fa-solid fa-download"></i> 导出 Excel
+                            </button>
+                        </div>
+                        <div class="report-table-wrapper">
+                            <table class="report-table" id="monthReport">
+                                <thead>
+                                    <tr>
+                                        <th>日期</th>
+                                        <th>类型</th>
+                                        <th>分类</th>
+                                        <th>账户</th>
+                                        <th>成员</th>
+                                        <th>金额</th>
+                                        <th>备注</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- 动态生成 -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 账单导入 -->
+                <section class="view" id="import">
+                    <h2 class="page-title">账单导入</h2>
+                    <div class="import-cards">
+                        <div class="card import-card">
+                            <div class="import-icon"><i class="fa-brands fa-weixin"></i></div>
+                            <h3>微信账单导入</h3>
+                            <p>导出微信账单 CSV 文件，一键解析导入</p>
+                            <input type="file" id="wechatImport" accept=".csv" hidden>
+                            <button class="btn btn-primary" onclick="document.getElementById('wechatImport').click()">
+                                <i class="fa-solid fa-upload"></i> 选择文件
+                            </button>
+                        </div>
+                        <div class="card import-card">
+                            <div class="import-icon"><i class="fa-brands fa-alipay"></i></div>
+                            <h3>支付宝账单导入</h3>
+                            <p>导出支付宝账单 CSV/Excel 文件，自动分类</p>
+                            <input type="file" id="alipayImport" accept=".csv,.xlsx,.xls" hidden>
+                            <button class="btn btn-primary" onclick="document.getElementById('alipayImport').click()">
+                                <i class="fa-solid fa-upload"></i> 选择文件
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card import-report" id="importReportCard" style="display: none;">
+                        <div class="card-header">
+                            <h3>导入报告</h3>
+                        </div>
+                        <div class="report-stats" id="importReportStats">
+                            <!-- 动态生成 -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 设置中心 -->
+                <section class="view" id="settings">
+                    <h2 class="page-title">设置中心</h2>
+                    <div class="settings-grid">
+                        <div class="card setting-card">
+                            <div class="setting-icon"><i class="fa-solid fa-palette"></i></div>
+                            <div class="setting-info">
+                                <h3>主题设置</h3>
+                                <p>粉蓝 / 简约白 / 深色模式</p>
+                            </div>
+                            <select id="themeSetting">
+                                <option value="blue">粉蓝</option>
+                                <option value="white">简约白</option>
+                                <option value="dark">深色模式</option>
+                            </select>
+                        </div>
+                        <div class="card setting-card">
+                            <div class="setting-icon"><i class="fa-solid fa-font"></i></div>
+                            <div class="setting-info">
+                                <h3>字体大小</h3>
+                                <p>标准 / 偏大 / 最大</p>
+                            </div>
+                            <select id="fontSizeSetting">
+                                <option value="normal">标准</option>
+                                <option value="large" selected>偏大</option>
+                                <option value="largest">最大</option>
+                            </select>
+                        </div>
+                        <div class="card setting-card">
+                            <div class="setting-icon"><i class="fa-solid fa-lock"></i></div>
+                            <div class="setting-info">
+                                <h3>安全设置</h3>
+                                <p>密码锁 / 指纹锁</p>
+                            </div>
+                            <button class="btn btn-secondary" id="setPassword">设置</button>
+                        </div>
+                        <div class="card setting-card">
+                            <div class="setting-icon"><i class="fa-solid fa-bell"></i></div>
+                            <div class="setting-info">
+                                <h3>记账提醒</h3>
+                                <p>每日提醒时间</p>
+                            </div>
+                            <input type="time" id="reminderTime" value="21:00">
+                        </div>
+                        <div class="card setting-card">
+                            <div class="setting-icon"><i class="fa-solid fa-database"></i></div>
+                            <div class="setting-info">
+                                <h3>数据管理</h3>
+                                <p>备份 / 恢复 / 导出 / 清理</p>
+                            </div>
+                            <div class="setting-actions">
+                                <button class="btn btn-secondary" id="backupData">备份</button>
+                                <button class="btn btn-secondary" id="exportData">导出</button>
+                                <button class="btn btn-danger" id="clearData">清理</button>
+                            </div>
+                        </div>
+                        <div class="card setting-card">
+                            <div class="setting-icon"><i class="fa-solid fa-circle-info"></i></div>
+                            <div class="setting-info">
+                                <h3>关于</h3>
+                                <p>EasyLedger V1.3.0</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- 模态框 -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">提示</h3>
+                <button class="modal-close" id="modalClose"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- 动态内容 -->
+            </div>
+            <div class="modal-footer" id="modalFooter">
+                <button class="btn btn-secondary" id="modalCancel">取消</button>
+                <button class="btn btn-primary" id="modalConfirm">确认</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 提示消息 -->
+    <div class="toast" id="toast">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toastMessage">操作成功</span>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
